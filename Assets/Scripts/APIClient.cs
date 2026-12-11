@@ -69,7 +69,7 @@ public class APIClient : MonoBehaviour
 
         DontDestroyOnLoad(gameObject);
     }
-    
+
 
     // connect to SignalR
     private async void Start()
@@ -79,7 +79,7 @@ public class APIClient : MonoBehaviour
             .WithUrl(SIGNAL_PATH)
             .WithAutomaticReconnect()
             .Build();
- 
+
         // available actions
         conn.On<UpdateClient>("TestMessage", msg =>
         {
@@ -174,9 +174,9 @@ public class APIClient : MonoBehaviour
     {
         UpdateRequest req = new UpdateRequest
         {
-            SessionCode = SessionCode, 
-            Object = Object, 
-            Status = Status, 
+            SessionCode = SessionCode,
+            Object = Object,
+            Status = Status,
             Notify = Notify
         };
 
@@ -206,6 +206,12 @@ public class APIClient : MonoBehaviour
         {
             action.Invoke();
         }
+    }
+
+    private async void OnDestroy()
+    {
+        if (Instance == this) Instance = null;
+        if (conn != null) await conn.DisposeAsync();
     }
 
     IEnumerator UpdateRequest(UpdateRequest req)
